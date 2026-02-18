@@ -1,0 +1,261 @@
+apiVersion: topologies.eda.nokia.com/v1alpha1
+kind: NetworkTopology
+metadata:
+  name: my-topology-1771356153937
+  namespace: eda
+spec:
+  operation: replaceAll
+  nodeTemplates:
+    - name: leaf
+      labels:
+        eda.nokia.com/role: leaf
+        eda.nokia.com/security-profile: managed
+      annotations:
+        topobuilder.eda.labs/name-prefix: leaf
+      nodeProfile: srlinux-ghcr-25.10.1
+      platform: 7220 IXR-D5
+    - name: spine
+      labels:
+        eda.nokia.com/role: spine
+        eda.nokia.com/security-profile: managed
+      annotations:
+        topobuilder.eda.labs/name-prefix: spine
+      nodeProfile: srlinux-ghcr-25.10.1
+      platform: 7220 IXR-D5
+    - name: superspine
+      labels:
+        eda.nokia.com/role: superspine
+        eda.nokia.com/security-profile: managed
+      annotations:
+        topobuilder.eda.labs/name-prefix: superspine
+      nodeProfile: srlinux-ghcr-25.10.1
+      platform: 7220 IXR-H5-64D
+  nodes:
+    - name: leaf1
+      template: leaf
+      annotations:
+        topobuilder.eda.labs/x: "50"
+        topobuilder.eda.labs/y: "215"
+    - name: leaf2
+      template: leaf
+      annotations:
+        topobuilder.eda.labs/x: "155"
+        topobuilder.eda.labs/y: "215"
+    - name: leaf3
+      template: leaf
+      annotations:
+        topobuilder.eda.labs/x: "305"
+        topobuilder.eda.labs/y: "215"
+    - name: leaf4
+      template: leaf
+      annotations:
+        topobuilder.eda.labs/x: "410"
+        topobuilder.eda.labs/y: "215"
+    - name: spine1
+      template: spine
+      annotations:
+        topobuilder.eda.labs/x: "185"
+        topobuilder.eda.labs/y: "50"
+    - name: spine2
+      template: spine
+      annotations:
+        topobuilder.eda.labs/x: "320"
+        topobuilder.eda.labs/y: "50"
+  linkTemplates:
+    - name: isl
+      type: interSwitch
+      speed: 25G
+      encapType: "null"
+      labels:
+        eda.nokia.com/role: interSwitch
+    - name: edge
+      type: edge
+      encapType: dot1q
+      labels:
+        eda.nokia.com/role: edge
+  links:
+    - name: spine1-leaf1-1
+      annotations:
+        topobuilder.eda.labs/edgeId: edge-1
+        topobuilder.eda.labs/memberIndex: "0"
+        topobuilder.eda.labs/srcHandle: top
+        topobuilder.eda.labs/dstHandle: bottom-target
+      endpoints:
+        - local:
+            node: spine1
+            interface: ethernet-1-1
+          remote:
+            node: leaf1
+            interface: ethernet-1-1
+      template: isl
+    - name: leaf1-spine2-1
+      annotations:
+        topobuilder.eda.labs/edgeId: edge-2
+        topobuilder.eda.labs/memberIndex: "0"
+        topobuilder.eda.labs/srcHandle: bottom
+        topobuilder.eda.labs/dstHandle: top-target
+      endpoints:
+        - local:
+            node: leaf1
+            interface: ethernet-1-2
+          remote:
+            node: spine2
+            interface: ethernet-1-1
+      template: isl
+    - name: spine1-leaf2-1
+      annotations:
+        topobuilder.eda.labs/edgeId: edge-3
+        topobuilder.eda.labs/memberIndex: "0"
+        topobuilder.eda.labs/srcHandle: top
+        topobuilder.eda.labs/dstHandle: bottom-target
+      endpoints:
+        - local:
+            node: spine1
+            interface: ethernet-1-2
+          remote:
+            node: leaf2
+            interface: ethernet-1-1
+      template: isl
+    - name: leaf2-spine2-1
+      annotations:
+        topobuilder.eda.labs/edgeId: edge-4
+        topobuilder.eda.labs/memberIndex: "0"
+        topobuilder.eda.labs/srcHandle: bottom
+        topobuilder.eda.labs/dstHandle: top-target
+      endpoints:
+        - local:
+            node: leaf2
+            interface: ethernet-1-2
+          remote:
+            node: spine2
+            interface: ethernet-1-2
+      template: isl
+    - name: leaf3-spine1-1
+      annotations:
+        topobuilder.eda.labs/edgeId: edge-5
+        topobuilder.eda.labs/memberIndex: "0"
+        topobuilder.eda.labs/srcHandle: bottom
+        topobuilder.eda.labs/dstHandle: top-target
+      endpoints:
+        - local:
+            node: leaf3
+            interface: ethernet-1-1
+          remote:
+            node: spine1
+            interface: ethernet-1-3
+      template: isl
+    - name: leaf3-spine2-1
+      annotations:
+        topobuilder.eda.labs/edgeId: edge-6
+        topobuilder.eda.labs/memberIndex: "0"
+        topobuilder.eda.labs/srcHandle: bottom
+        topobuilder.eda.labs/dstHandle: top-target
+      endpoints:
+        - local:
+            node: leaf3
+            interface: ethernet-1-2
+          remote:
+            node: spine2
+            interface: ethernet-1-3
+      template: isl
+    - name: leaf4-spine1-1
+      annotations:
+        topobuilder.eda.labs/edgeId: edge-7
+        topobuilder.eda.labs/memberIndex: "0"
+        topobuilder.eda.labs/srcHandle: bottom
+        topobuilder.eda.labs/dstHandle: top-target
+      endpoints:
+        - local:
+            node: leaf4
+            interface: ethernet-1-1
+          remote:
+            node: spine1
+            interface: ethernet-1-4
+      template: isl
+    - name: leaf4-spine2-1
+      annotations:
+        topobuilder.eda.labs/edgeId: edge-8
+        topobuilder.eda.labs/memberIndex: "0"
+        topobuilder.eda.labs/srcHandle: bottom
+        topobuilder.eda.labs/dstHandle: top-target
+      endpoints:
+        - local:
+            node: leaf4
+            interface: ethernet-1-2
+          remote:
+            node: spine2
+            interface: ethernet-1-4
+      template: isl
+    - name: leaf1-testman1-1
+      template: edge
+      annotations:
+        topobuilder.eda.labs/edgeId: edge-9
+        topobuilder.eda.labs/memberIndex: "0"
+        topobuilder.eda.labs/srcHandle: top
+        topobuilder.eda.labs/dstHandle: bottom-target
+      endpoints:
+        - local:
+            node: leaf1
+            interface: ethernet-1-3
+          sim:
+            simNode: testman1
+            simNodeInterface: eth1
+    - name: leaf2-testman1-copy-1
+      template: edge
+      annotations:
+        topobuilder.eda.labs/edgeId: edge-10
+        topobuilder.eda.labs/memberIndex: "0"
+        topobuilder.eda.labs/srcHandle: top
+        topobuilder.eda.labs/dstHandle: bottom-target
+      endpoints:
+        - local:
+            node: leaf2
+            interface: ethernet-1-3
+          sim:
+            simNode: testman1-copy
+            simNodeInterface: eth1
+    - name: leaf3-testman3-1
+      template: edge
+      annotations:
+        topobuilder.eda.labs/edgeId: edge-11
+        topobuilder.eda.labs/memberIndex: "0"
+        topobuilder.eda.labs/srcHandle: top
+        topobuilder.eda.labs/dstHandle: bottom-target
+      endpoints:
+        - local:
+            node: leaf3
+            interface: ethernet-1-3
+          sim:
+            simNode: testman3
+            simNodeInterface: eth1
+    - name: leaf4-testman3-copy-1
+      template: edge
+      annotations:
+        topobuilder.eda.labs/edgeId: edge-12
+        topobuilder.eda.labs/memberIndex: "0"
+        topobuilder.eda.labs/srcHandle: top
+        topobuilder.eda.labs/dstHandle: bottom-target
+      endpoints:
+        - local:
+            node: leaf4
+            interface: ethernet-1-3
+          sim:
+            simNode: testman3-copy
+            simNodeInterface: eth1
+  simulation:
+    simNodeTemplates:
+      - name: testman
+        type: TestMan
+      - name: multitool
+        type: Linux
+        image: ghcr.io/srl-labs/network-multitool:latest
+    simNodes:
+      - name: testman1
+        template: testman
+      - name: testman1-copy
+        template: testman
+      - name: testman3
+        template: testman
+      - name: testman3-copy
+        template: testman
+

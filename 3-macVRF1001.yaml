@@ -1,0 +1,23 @@
+apiVersion: services.eda.nokia.com/v1
+kind: VirtualNetwork
+metadata:
+  name: macvrf1001
+  namespace: eda
+spec:
+  bridgeDomains:
+    - name: macvrf1001
+      spec:
+        eviPool: evi-pool
+        macAging: 300
+        macLearning: true
+        tunnelIndexPool: tunnel-index-pool
+        type: EVPNVXLAN
+        vniPool: vni-pool
+  vlans:
+    - name: vlan1001
+      spec:
+        bridgeDomain: macvrf1001
+        interfaceSelector:
+          - service.eda.nokia.com/vlan1001=true
+        vlanID: '1001'
+
