@@ -372,6 +372,41 @@ spec:
         - '*'
 ```
 
+# Observability / Streaming Telemetry
+
+This is maintained under the project `https://github.com/eda-labs/eda-telemetry-lab`.
+
+Step-1: Clone the repo
+
+```
+git clone https://github.com/eda-labs/eda-telemetry-lab
+```
+
+Step-2: Make sure the EDA is up and running, `kubectl` and `helm` is installed
+
+```
+kubectl -n eda-system get engineconfig engine-config \
+-o jsonpath='{.status.run-status}{"\n"}'
+```
+
+From the EDA Playground Directory, Copy these tools,
+
+
+```
+cp tools/kubectl /usr/local/bin/kubectl
+```
+
+```
+cp tools/helm /usr/local/bin/helm
+```
+
+Step-3: Integrate the Telemetry Stack with EDA
+
+```
+EDA_URL=https://<id>.workxshop.net:9443 ./init.sh
+```
+
+
 # EDA RestAPI  
 
 Every custom resource that gets added through the installation of an App, becomes available through the EDA API . This model provides that powerful extensibility where a system can be extended on-the-fly, by simply installing the EDA App via the EDA Store, and the app will plug its API to the common API layer of the system.
